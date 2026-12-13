@@ -82,7 +82,7 @@ const Navbar = () => {
 
         {/* Right Icons */}
         <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-black">
-          <Link href="/cart" className="material-symbols-outlined text-2xl">
+          <Link href="/bill" className="material-symbols-outlined text-2xl">
             shopping_cart
           </Link>
           <span className="material-symbols-outlined text-2xl cursor-pointer">

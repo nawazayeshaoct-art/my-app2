@@ -139,7 +139,11 @@ export default function Home() {
             <p className="font-bold">$240</p>
           </div>
 
-          <div className={moreNew ? "block" : "hidden lg:block"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreNew
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0 lg:max-h-125 lg:translate-y-0 lg:opacity-100"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="img3.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">CHECKERED SHIRT</h3>
             <div className="flex w-24 my-1">
@@ -152,7 +156,11 @@ export default function Home() {
             <p className="font-bold">$180</p>
           </div>
 
-          <div className={moreNew ? "block" : "hidden lg:block"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreNew
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0 lg:max-h-125 lg:translate-y-0 lg:opacity-100"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="img4.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">SLEEVE STRIPED T-SHIRT</h3>
             <div className="flex w-24 my-1">
@@ -166,7 +174,11 @@ export default function Home() {
           </div>
 
           {/* Extra images on click */}
-          <div className={moreNew ? "block" : "hidden"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreNew
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="imgg.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">VERTICAL STRIPED SHIRT</h3>
             <div className="flex w-24 my-1">
@@ -179,7 +191,11 @@ export default function Home() {
             <p className="font-bold">$212</p>
           </div>
 
-          <div className={moreNew ? "block" : "hidden"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreNew
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="imgg2.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">COURAGE GRAPHIC T-SHIRT</h3>
             <div className="flex w-20 my-1">
@@ -234,7 +250,11 @@ export default function Home() {
             <p className="font-bold">$145</p>
           </div>
 
-          <div className={moreTop ? "block" : "hidden lg:block"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreTop
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0 lg:max-h-125 lg:translate-y-0 lg:opacity-100"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="imgg3.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">LOOSE FIT BERMUDA SHORTS</h3>
             <div className="flex w-16 my-1">
@@ -245,7 +265,11 @@ export default function Home() {
             <p className="font-bold">$80</p>
           </div>
 
-          <div className={moreTop ? "block" : "hidden lg:block"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreTop
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0 lg:max-h-125 lg:translate-y-0 lg:opacity-100"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="imgg4.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">FADED SKINNY JEANS</h3>
             <div className="flex w-24 my-1">
@@ -259,7 +283,11 @@ export default function Home() {
           </div>
 
           {/* Extra images on click */}
-          <div className={moreTop ? "block" : "hidden"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreTop
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="img.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">T-SHIRT WITH TAPE DETAILS</h3>
             <div className="flex w-24 my-1">
@@ -272,7 +300,11 @@ export default function Home() {
             <p className="font-bold">$120</p>
           </div>
 
-          <div className={moreTop ? "block" : "hidden"}>
+          <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              moreTop
+                ? "max-h-125 translate-y-0 opacity-100"
+                : "max-h-0 translate-y-3 opacity-0"
+            }`}>
             <img className="w-full h-44 sm:h-52 object-cover rounded-2xl" src="img3.svg" alt="" />
             <h3 className="font-bold text-sm sm:text-base mt-2">CHECKERED SHIRT</h3>
             <div className="flex w-24 my-1">
