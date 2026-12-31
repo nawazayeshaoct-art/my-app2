@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+
 type Product = {
   id: string;
   name: string;
@@ -15,9 +16,7 @@ type CartItem = Product & {
   quantity: number;
 };
 
-// ---------- PRODUCTS DATA ----------
-// Har product mein: id, name, price, image, stars, description
-const newArrivals = [
+const newArrivals: Product[] = [
   {
     id: "1",
     name: "T-SHIRT WITH TAPE DETAILS",
@@ -68,7 +67,7 @@ const newArrivals = [
   },
 ];
 
-const topSellings = [
+const topSellings: Product[] = [
   {
     id: "5",
     name: "VERTICAL STRIPED SHIRT",
@@ -129,21 +128,17 @@ const reviews = [
 ];
 
 export default function Home() {
-  // ---------- STATES ----------
   const [moreNew, setMoreNew] = useState(false);
   const [moreTop, setMoreTop] = useState(false);
   const [active, setActive] = useState(0);
 
-  // Product popup ke liye
   const [selected, setSelected] = useState<Product | null>(null);
   const [size, setSize] = useState("M");
   const [quantity, setQuantity] = useState(1);
 
-  // Cart ke liye
   const [cart, setCart] = useState<CartItem[]>([]);
   const [showCart, setShowCart] = useState(false);
 
-  // ---------- REVIEWS ----------
   const nextReview = () => setActive((p) => (p + 1) % reviews.length);
   const prevReview = () => setActive((p) => (p - 1 + reviews.length) % reviews.length);
 
@@ -151,30 +146,23 @@ export default function Home() {
   const secondReview = reviews[(active + 1) % reviews.length];
   const thirdReview = reviews[(active + 2) % reviews.length];
 
-  // ---------- PRODUCT CLICK ----------
-  // Jab product image par click ho
   const openProduct = (product: Product) => {
     setSelected(product);
     setSize("M");
     setQuantity(1);
   };
 
-
-  // ---------- ADD TO CART ----------
   const addToCart = () => {
     if (!selected) return;
-    // cart mein naya item add karo
     setCart([...cart, { ...selected, size, quantity }]);
-    setSelected(null);   // popup band karo
-    setShowCart(true);   // cart popup kholo
+    setSelected(null);
+    setShowCart(true);
   };
 
-  // ---------- REMOVE FROM CART ----------
   const removeFromCart = (index: number) => {
     setCart(cart.filter((_, i) => i !== index));
   };
 
-  // ---------- CART TOTALS ----------
   let cartCount = 0;
   let cartTotal = 0;
   for (let i = 0; i < cart.length; i++) {
@@ -182,8 +170,6 @@ export default function Home() {
     cartTotal = cartTotal + cart[i].price * cart[i].quantity;
   }
 
-  // ---------- PRODUCT CARD (chhota component) ----------
-  // Ek product ka card banata hai
   const ProductCard = ({ product }: { product: Product }) => {
     return (
       <div>
@@ -206,7 +192,7 @@ export default function Home() {
 
   return (
     <main className="w-full overflow-x-hidden bg-white">
-      {/* ================= HERO SECTION ================= */}
+      {/* HERO SECTION */}
       <div className="w-full bg-[#F2F0F1] px-4 md:px-12 py-8 md:py-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
@@ -247,7 +233,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ================= LOGOS BAR ================= */}
+      {/* LOGOS BAR */}
       <div className="w-full bg-black text-white py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-center md:justify-between items-center gap-6 md:gap-10">
           <img className="h-6 md:h-7 w-auto" src="logo.svg" alt="" />
@@ -258,7 +244,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ================= NEW ARRIVALS ================= */}
+      {/* NEW ARRIVALS */}
       <div className="max-w-7xl mx-auto px-4 md:px-10 py-12 flex flex-col items-center">
         <h3 className="font-extrabold text-2xl sm:text-4xl text-center mb-8">
           NEW ARRIVALS
@@ -268,7 +254,11 @@ export default function Home() {
           {newArrivals.map((product, index) => (
             <div
               key={product.id + index}
-              className={index >= 2 && !moreNew ? "hidden lg:block" : "block"}
+              className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                index >= 4 && !moreNew
+                  ? "max-h-0 translate-y-3 opacity-0"
+                  : "max-h-125 translate-y-0 opacity-100"
+              }`}
             >
               <ProductCard product={product} />
             </div>
@@ -285,7 +275,7 @@ export default function Home() {
 
       <div className="bg-gray-300 h-px w-[90%] max-w-7xl mx-auto"></div>
 
-      {/* ================= TOP SELLINGS ================= */}
+      {/* TOP SELLINGS */}
       <div className="max-w-7xl mx-auto px-4 md:px-10 py-12 flex flex-col items-center">
         <h3 className="font-extrabold text-2xl sm:text-4xl text-center mb-8">
           TOP SELLINGS
@@ -295,7 +285,11 @@ export default function Home() {
           {topSellings.map((product, index) => (
             <div
               key={product.id + index}
-              className={index >= 2 && !moreTop ? "hidden lg:block" : "block"}
+              className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                index >= 4 && !moreTop
+                  ? "max-h-0 translate-y-3 opacity-0"
+                  : "max-h-125 translate-y-0 opacity-100"
+              }`}
             >
               <ProductCard product={product} />
             </div>
@@ -310,7 +304,7 @@ export default function Home() {
         </button>
       </div>
 
-      {/* ================= BROWSE BY DRESS STYLE ================= */}
+      {/* BROWSE BY DRESS STYLE */}
       <div className="px-4 md:px-10">
         <div className="bg-[#F0F0F0] rounded-2xl w-full max-w-6xl mx-auto p-5 md:p-8">
           <h2 className="font-extrabold text-2xl sm:text-3xl text-center mb-8">
@@ -345,7 +339,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ================= REVIEWS ================= */}
+      {/* REVIEWS */}
       <div className="max-w-7xl mx-auto px-4 md:px-10 mt-12 mb-12">
         <div className="flex justify-between items-center mb-7">
           <h2 className="font-bold text-2xl md:text-4xl">OUR HAPPY CUSTOMERS</h2>
@@ -385,7 +379,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ================= PRODUCT DETAIL POPUP ================= */}
+      {/* PRODUCT DETAIL POPUP */}
       {selected && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
@@ -454,7 +448,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* ================= CART POPUP ================= */}
+      {/* CART POPUP */}
       {showCart && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
@@ -505,7 +499,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* ================= FLOATING CART BUTTON ================= */}
+      {/* FLOATING CART BUTTON */}
       <button
         onClick={() => setShowCart(true)}
         className="fixed bottom-5 right-5 z-40 bg-black text-white rounded-full px-5 h-14 shadow-lg"
